@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رجعيلي روحي ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a0f1d 0%, #09050c 100%);
+            color: #fff;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 35px 20px;
+            position: relative;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            touch-action: none;
+        }
+
+        .header-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .header-text h1 {
+            font-size: 1.75rem;
+            color: #ffd700;
+            margin-bottom: 8px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .header-text p {
+            font-size: 1rem;
+            color: #d8c8de;
+        }
+
+        .heart-stage {
+            position: relative;
+            z-index: 2;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .heart-svg {
+            width: 180px;
+            height: 180px;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.2));
+            transition: transform 0.3s ease, filter 0.5s ease;
+        }
+
+        .heart-svg.healed {
+            animation: heartbeat 1.2s infinite;
+            filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.7));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.12); }
+            50% { transform: scale(1.04); }
+            75% { transform: scale(1.15); }
+        }
+
+        .bottom-status {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .whisper-msg {
+            min-height: 55px;
+            font-size: 1.1rem;
+            color: #ffccd5;
+            margin-bottom: 15px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff4d6d, #ffd700);
+            transition: width 0.2s ease;
+        }
+
+        .final-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 5, 12, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 26px;
+            padding: 35px 25px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-card h2 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-card p {
+            color: #f3e9f7;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .btn-done {
+            background: linear-gradient(135deg, #ffd700, #e0a800);
+            color: #140b18;
+            border: none;
+            padding: 13px 35px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="goldCanvas"></canvas>
+
+    <div class="header-text" id="headerText">
+        <h1>قلبي زعلان من زعلك..</h1>
+        <p>حركي صابعك على الشاشة بالذهب عشان ترجعيله روحه ✨</p>
+    </div>
+
+    <div class="heart-stage">
+        <svg class="heart-svg" id="heartSvg" viewBox="0 0 200 200">
+            <defs>
+                <linearGradient id="heartGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#ff4d6d" id="stop1" />
+                    <stop offset="0%" stop-color="#3a243b" id="stop2" />
+                </linearGradient>
+            </defs>
+            <path d="M100 175 C100 175 20 120 20 65 C20 35 45 15 70 15 C85 15 95 25 100 35 C105 25 115 15 130 15 C155 15 180 35 180 65 C180 120 100 175 100 175 Z" 
+                  fill="url(#heartGrad)" stroke="#ffd700" stroke-width="2" stroke-opacity="0.4"/>
+            <path id="crack1" d="M100 35 L92 70 L108 95 L95 130 L100 175" fill="none" stroke="#ffd700" stroke-width="3" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160"/>
+            <path id="crack2" d="M65 55 L92 70 M135 60 L108 95 M75 115 L95 130" fill="none" stroke="#ffd700" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
+        </svg>
+    </div>
+
+    <div class="bottom-status" id="bottomStatus">
+        <div class="whisper-msg" id="whisperMsg">المسي الشاشة وحركي صابعك...</div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="final-modal" id="finalModal">
+        <div class="modal-card">
+            <div style="font-size: 50px; margin-bottom: 10px;">💛</div>
+            <h2>نورتي قلبي من تاني</h2>
+            <p>
+                حقك عليا من كل قلبي.. مفيش حاجة في الدنيا تساوي لحظة زعل في عينيكي. وجودك هو اللي بيدي لحياتي معنى ولون، وأوعدك إني دايماً هحافظ عليكي وعلى ضحكتك. بحبك ❤️
+            </p>
+            <button class="btn-done" onclick="closeModal()">خلاص صافي يا لبن ✨</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('goldCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        let particles = [];
+        let progress = 0;
+        let isHealed = false;
+        let isDrawing = false;
+
+        const whispers = [
+            "حقك عليا لو ضايقتك...",
+            "زعلك ده أصعب حاجة على قلبي...",
+            "إنتي أغلى إنسانة في حياتي...",
+            "الدنيا بتضلم لما بتزعلي...",
+            "قربنا نرجع أحلى من الأول ✨"
+        ];
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 4 + 2;
+                this.speedX = (Math.random() - 0.5) * 3;
+                this.speedY = (Math.random() - 0.5) * 3 - 1;
+                this.life = 1;
+                this.color = Math.random() > 0.3 ? '#ffd700' : '#ff758f';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= 0.02;
+                if (this.size > 0.2) this.size -= 0.05;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = Math.max(0, this.life);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function handleInteraction(x, y) {
+            for (let i = 0; i < 4; i++) {
+                particles.push(new Particle(x, y));
+            }
+
+            if (!isHealed) {
+                progress = Math.min(100, progress + 0.65);
+                updateHeart();
+            }
+        }
+
+        function updateHeart() {
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('stop1').setAttribute('offset', progress + '%');
+            document.getElementById('stop2').setAttribute('offset', progress + '%');
+
+            const crack1Offset = 160 - (160 * (progress / 100));
+            const crack2Offset = 100 - (100 * (progress / 100));
+            document.getElementById('crack1').style.strokeDashoffset = crack1Offset;
+            document.getElementById('crack2').style.strokeDashoffset = crack2Offset;
+
+            const msgIndex = Math.min(whispers.length - 1, Math.floor((progress / 100) * whispers.length));
+            document.getElementById('whisperMsg').innerText = whispers[msgIndex];
+
+            if (progress >= 100 && !isHealed) {
+                isHealed = true;
+                document.getElementById('heartSvg').classList.add('healed');
+                document.getElementById('whisperMsg').innerText = "القلب نور بيكي من تاني ❤️";
+                setTimeout(() => {
+                    document.getElementById('finalModal').style.display = 'flex';
+                }, 1100);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('finalModal').style.display = 'none';
+            document.getElementById('headerText').innerHTML = '<h1>بحبك قد الدنيا ❤️</h1><p>ارسمي على الشاشة براحتك ✨</p>';
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            handleInteraction(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDrawing) handleInteraction(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDrawing = false;
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            isDrawing = true;
+            const touch = e.touches[0];
+            handleInteraction(touch.clientX, touch.clientY);
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (isDrawing) {
+                const touch = e.touches[0];
+                handleInteraction(touch.clientX, touch.clientY);
+            }
+        });
+
+        window.addEventListener('touchend', () => {
+            isDrawing = false;
+        });
+
+        function animate() {
+            ctx.fillStyle = 'rgba(9, 5, 12, 0.18)';
+            ctx.fillRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
